@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.schta.schtu",
+    "sha256_cert_fingerprints": [
+      "33:4B:B7:07:CC:D4:3A:16:E6:1E:09:B3:71:57:87:3E:95:41:29:EE:89:B4:70:5E:79:31:95:5A:90:27:6F:63",
+      "30:FA:CF:92:AE:C8:0F:61:5D:67:BA:34:D8:0D:96:10:C0:6A:83:F9:AF:9D:9F:7A:3F:81:97:E5:89:FD:02:BB"
+    ]
+  }
+}]
