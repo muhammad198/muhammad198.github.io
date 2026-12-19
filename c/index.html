@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدّي شحطة 😏 Shahta challenge</title>
+<meta name="description" content="صاحبك تحدّاك بلعبة شحطة. قدّها؟">
+<meta property="og:title" content="تحدّي شحطة 😏">
+<meta property="og:description" content="صاحبك تحدّاك بلعبة شحطة. افتح الرابط والعب نفس المرحلة!">
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(#2a1450,#120a24);color:#fff;font:18px system-ui,sans-serif;text-align:center}
+.box{max-width:440px;padding:24px}
+h1{color:#ffd27a;font-size:34px;margin:0 0 8px}
+.big{font-size:22px;margin:14px 0}
+a.btn,button{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:14px;border:0;border-radius:16px;font:bold 20px system-ui,sans-serif;color:#fff;text-decoration:none;cursor:pointer}
+.open{background:#25a244}.play{background:#1d4e89}.copy{background:#6a2fd0}
+code{display:block;direction:ltr;font-size:22px;background:#0c0618;border:2px solid #7fffd4;border-radius:12px;padding:10px;margin:10px 0;user-select:all}
+small{opacity:.75;display:block;margin-top:14px;line-height:1.5}
+.en{direction:ltr;opacity:.8;font-size:15px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>شحطة 😏</h1>
+  <div id="msg" class="big">صاحبك تحدّاك بلعبة شحطة!</div>
+  <a id="open" class="btn open" href="#">▶ افتح التحدّي بشحطة</a>
+  <a id="store" class="btn play" href="https://play.google.com/store/apps/details?id=com.schta.schtu">⬇ نزّل شحطة من Google Play</a>
+  <div id="cbox" hidden>
+    <small>إذا نزّلت اللعبة هلق: افتحها ← 🎯 التحديات ← 🔑 كود صاحبك ← الصق هالكود:</small>
+    <code id="code"></code>
+    <button id="copy" class="copy">📋 انسخ الكود</button>
+  </div>
+  <div class="en" id="en">A friend challenged you in Shahta. Open it in the game, or install it from Google Play and paste the code in Challenges → 🔑 Friend code.</div>
+</div>
+<script>
+addEventListener('hashchange', function () { location.reload(); });
+(function () {
+  var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  function stream(n) { var x = 0x43486c6e, o = []; for (var i = 0; i < n; i++) { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; x >>>= 0; o.push(x & 255); } return o; }
+  function decode(t) { // same format as the game: CH + 12 chars, scrambled, with a checksum
+    var m = /CH([A-Za-z0-9_-]{12})(?![A-Za-z0-9_-])/.exec(t || ''); if (!m) return null;
+    var e = [], i; for (i = 0; i < 12; i += 4) { var n = (B64.indexOf(m[1][i]) << 18) | (B64.indexOf(m[1][i + 1]) << 12) | (B64.indexOf(m[1][i + 2]) << 6) | B64.indexOf(m[1][i + 3]); e.push(n >> 16 & 255, n >> 8 & 255, n & 255); }
+    var k = stream(9), b = e.map(function (x, j) { return x ^ k[j]; }), h = 0x2f; for (i = 0; i < 7; i++) h = (h * 31 + b[i]) & 0xffff;
+    if ((b[7] | (b[8] << 8)) !== h) return null;
+    var lv = b[0] | (b[1] << 8), d = b[2] | (b[3] << 8), s = (b[4] | (b[5] << 8) | (b[6] << 16)) / 100;
+    if (!(lv >= 1 && lv <= 999)) return null; return { code: 'CH' + m[1], lv: lv, d: d, t: s };
+  }
+  var c = decode(location.hash), store = 'https://play.google.com/store/apps/details?id=com.schta.schtu';
+  var open = document.getElementById('open');
+  if (!c) { document.getElementById('msg').textContent = 'هالرابط ناقص أو غلط 🤔 بس فيك تنزّل شحطة وتلعب!'; open.style.display = 'none'; return; }
+  document.getElementById('msg').textContent = 'صاحبك خلّص المرحلة ' + c.lv + ' بـ ' + c.d + ' موتة و ⏱ ' + c.t.toFixed(1) + ' ثانية... قدّها؟ 😏';
+  document.getElementById('en').textContent = 'Your friend beat level ' + c.lv + ' with ' + c.d + ' deaths in ' + c.t.toFixed(1) + 's. Open it in Shahta, or install the game and paste the code in Challenges → 🔑 Friend code.';
+  document.getElementById('code').textContent = c.code; document.getElementById('cbox').hidden = false;
+  // Android: open the app on this challenge; if it is not installed, Chrome goes to Google Play instead
+  if (/Android/i.test(navigator.userAgent)) open.href = 'intent://muhammad198.github.io/c/#' + c.code + '#Intent;scheme=https;package=com.schta.schtu;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+  else open.href = store;
+  document.getElementById('copy').onclick = function () {
+    var done = function () { document.getElementById('copy').textContent = '✔ انّسخ'; };
+    try { navigator.clipboard.writeText(c.code).then(done, done); } catch (e) { done(); }
+  };
+})();
+</script>
+</body>
+</html>
